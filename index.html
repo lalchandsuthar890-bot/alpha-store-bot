@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ALPHA ADS STORE</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: #10141f;
+      --border: #1e2638;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      --orange: #f97316;
+      --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 40px;
+    }
+    .header {
+      background: linear-gradient(135deg, #111827, #0b1120);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+    .brand h1 span { color: var(--accent); }
+    .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .wallet-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .wallet-label { font-size: 12px; color: var(--muted); }
+    .wallet-amt { font-size: 22px; font-weight: 800; color: #fff; margin-top: 2px; }
+    .btn-topup {
+      background: var(--accent);
+      color: #04100b;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:active { transform: scale(0.98); border-color: var(--accent); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--orange);
+    }
+    .badge.purple {
+      background: rgba(139, 92, 246, 0.15);
+      color: #a78bfa;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price { font-size: 18px; font-weight: 800; color: #fff; }
+    .price span { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .btn-order {
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">
+      <h1>⚡ ALPHA <span>ADS</span></h1>
+      <p id="greeting">Welcome to Alpha Store</p>
+    </div>
+    <div class="status">● ONLINE</div>
+  </div>
+
+  <div class="wallet-bar">
+    <div>
+      <div class="wallet-label">Your Wallet Balance</div>
+      <div class="wallet-amt">₹0.00</div>
+    </div>
+    <button class="btn-topup" onclick="contactAdmin('Wallet Top-Up Request')">+ Add Funds</button>
+  </div>
+
+  <div class="section-title">Available Services</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">🌐 Zero Fake Click Page</div>
+        <div class="badge">HOT</div>
+      </div>
+      <div class="card-desc">Meta CAPI + Pixel + Join Request tracking. Built for high-converting Telegram ads.</div>
+      <div class="card-bottom">
+        <div class="price">₹500 <span>/ month</span></div>
+        <button class="btn-order" onclick="contactAdmin('Order: Zero Fake Click Page (₹500/month)')">Order Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">✨ Normal Landing Page</div>
+        <div class="badge purple">LIFETIME</div>
+      </div>
+      <div class="card-desc">15+ premium themes, DP upload & instant editing with clean mobile UI.</div>
+      <div class="card-bottom">
+        <div class="price">₹200 <span>/ permanent</span></div>
+        <button class="btn-order" onclick="contactAdmin('Order: Normal Landing Page (₹200 permanent)')">Order Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">🤖 Welcome Auto-DM Bot</div>
+        <div class="badge purple">POPULAR</div>
+      </div>
+      <div class="card-desc">Auto-DM on channel join requests with custom media, text & inline buttons.</div>
+      <div class="card-bottom">
+        <div class="price">₹500 <span>/ setup</span></div>
+        <button class="btn-order" onclick="contactAdmin('Order: Welcome Auto-DM Bot (₹500 setup)')">Order Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">📈 Meta Ads Setup</div>
+        <div class="badge">PRO</div>
+      </div>
+      <div class="card-desc">Complete campaign setup, redirect funnel & tracking configuration.</div>
+      <div class="card-bottom">
+        <div class="price">₹1,500 <span>/ week</span></div>
+        <button class="btn-order" onclick="contactAdmin('Order: Meta Ads Setup (₹1,500/week)')">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">Support: @ALPHA_BHAI_09 • Powered by ALPHA ADS AGENCY</div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const user = tg.initDataUnsafe?.user;
+      if (user?.first_name) {
+        document.getElementById("greeting").innerText = "Welcome, " + user.first_name;
+      }
+    }
+
+    function contactAdmin(msg) {
+      const url = "https://t.me/ALPHA_BHAI_09?text=" + encodeURIComponent(msg);
+      if (tg) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
+  </script>
+</body>
+</html>
