@@ -7,17 +7,18 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #070503;
-      --surface: rgba(24, 18, 12, 0.74);
-      --border: rgba(255, 165, 70, 0.14);
-      --border-strong: rgba(255, 140, 26, 0.38);
-      --text: #fff8f0;
-      --muted: #a99582;
-      --accent: #ff8c1a;
-      --accent-2: #ffb347;
-      --green: #22c55e;
-      --purple: #a855f7;
-      --cyan: #38bdf8;
+      --bg: #060609;
+      --surface: rgba(18, 18, 26, 0.78);
+      --surface-2: rgba(26, 24, 34, 0.9);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(255, 75, 43, 0.38);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --red: #ff2e4c;
+      --orange: #ff7b00;
+      --emerald: #00e5a0;
+      --purple: #9b5cff;
+      --cyan: #22d3ee;
     }
 
     * {
@@ -36,89 +37,76 @@
       overflow-x: hidden;
       position: relative;
     }
-
-    /* Standalone mode when opened directly from Bot button */
-    body.standalone {
-      padding-bottom: 28px;
-    }
-    body.standalone .dock-wrap {
-      display: none !important;
-    }
+    body.standalone { padding-bottom: 28px; }
+    body.standalone .dock-wrap { display: none !important; }
 
     /* Ambient 60 FPS GPU Orbs */
     .ambient {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
+      position: fixed; inset: 0; z-index: -1;
+      overflow: hidden; pointer-events: none;
     }
     .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(74px);
-      opacity: 0.3;
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.28;
       will-change: transform;
     }
     .orb-1 {
       width: 280px; height: 280px;
-      background: #ff7a00;
-      top: -80px; right: -70px;
+      background: var(--red);
+      top: -90px; right: -80px;
       animation: float1 10s ease-in-out infinite alternate;
     }
     .orb-2 {
-      width: 240px; height: 240px;
-      background: #7c2d12;
-      bottom: 80px; left: -90px;
+      width: 250px; height: 250px;
+      background: var(--purple);
+      bottom: 100px; left: -100px;
       animation: float2 12s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 190px; height: 190px;
+      background: var(--orange);
+      top: 42%; right: -60px;
+      opacity: 0.16;
+      animation: float1 14s ease-in-out infinite alternate-reverse;
     }
     @keyframes float1 {
       from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(-24px, 30px, 0) scale(1.12); }
+      to { transform: translate3d(-24px, 32px, 0) scale(1.12); }
     }
     @keyframes float2 {
       from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(30px, -22px, 0) scale(1.08); }
+      to { transform: translate3d(32px, -24px, 0) scale(1.08); }
     }
 
     /* Splash Screen */
     #splash {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, #241408 0%, #070503 75%);
+      position: fixed; inset: 0;
+      background: radial-gradient(circle at center, #1b0d14 0%, #060609 75%);
       z-index: 999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.4s cubic-bezier(.22,1,.36,1), visibility 0.4s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-badge {
-      width: 92px; height: 92px;
-      border-radius: 26px;
-      background: linear-gradient(145deg, rgba(255,140,26,0.22), rgba(20,14,8,0.9));
-      border: 1px solid rgba(255,140,26,0.5);
+      width: 90px; height: 90px; border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255,46,76,0.22), rgba(14,14,22,0.95));
+      border: 1px solid rgba(255,75,43,0.55);
       display: flex; align-items: center; justify-content: center;
-      font-size: 36px; font-weight: 900; color: var(--accent);
-      box-shadow: 0 0 48px rgba(255,140,26,0.28);
+      font-size: 36px; font-weight: 900;
+      background-image: linear-gradient(135deg, #ff2e4c, #ff7b00);
+      -webkit-background-clip: text; color: transparent;
+      box-shadow: 0 0 44px rgba(255,46,76,0.32);
       margin-bottom: 16px;
-      animation: pulseGlow 1.5s ease-in-out infinite alternate;
     }
-    @keyframes pulseGlow {
-      from { transform: scale(0.96); }
-      to { transform: scale(1.03); }
-    }
-    #splash h1 { font-size: 21px; font-weight: 900; letter-spacing: 2.5px; }
-    #splash p { font-size: 11px; color: var(--muted); letter-spacing: 1.4px; margin-top: 6px; text-transform: uppercase; }
+    #splash h1 { font-size: 22px; font-weight: 900; letter-spacing: 3px; }
+    #splash p { font-size: 11px; color: var(--muted); letter-spacing: 1.5px; margin-top: 6px; text-transform: uppercase; }
     .loader-bar {
-      width: 200px; height: 4px;
-      background: rgba(255,255,255,0.08);
+      width: 200px; height: 4px; background: rgba(255,255,255,0.08);
       border-radius: 99px; overflow: hidden; margin-top: 24px;
     }
     .loader-bar span {
       display: block; height: 100%; width: 0;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--emerald));
       border-radius: 99px;
       animation: loadFill 0.9s cubic-bezier(.22,1,.36,1) forwards;
     }
@@ -127,7 +115,7 @@
     /* Top Header */
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(10, 7, 4, 0.78);
+      background: rgba(6, 6, 9, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
@@ -137,13 +125,13 @@
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
       width: 36px; height: 36px; border-radius: 12px;
-      background: linear-gradient(135deg, #ff8c1a, #b45309);
-      color: #0b0704; font-weight: 900; font-size: 17px;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff; font-weight: 900; font-size: 17px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 16px rgba(255,140,26,0.35);
+      box-shadow: 0 4px 18px rgba(255,46,76,0.4);
     }
     .brand-name { font-size: 15px; font-weight: 900; letter-spacing: 0.7px; }
-    .brand-sub { font-size: 9px; color: var(--green); font-weight: 700; letter-spacing: 0.8px; }
+    .brand-sub { font-size: 9px; color: var(--emerald); font-weight: 800; letter-spacing: 0.8px; }
 
     .profile-pill {
       background: rgba(255,255,255,0.05);
@@ -153,18 +141,14 @@
       display: flex; align-items: center; gap: 8px;
       cursor: pointer;
     }
-    .profile-pill:active { transform: scale(0.95); border-color: var(--accent); }
+    .profile-pill:active { transform: scale(0.95); border-color: var(--orange); }
     .p-dot {
       width: 28px; height: 28px; border-radius: 50%;
-      background: linear-gradient(135deg, #ff8c1a, #7c2d12);
+      background: linear-gradient(135deg, var(--red), var(--purple));
       display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 900;
-      overflow: hidden;
-      flex-shrink: 0;
+      font-size: 12px; font-weight: 900; overflow: hidden; flex-shrink: 0;
     }
-    .p-dot img, .prof-avatar img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .p-dot img, .prof-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .p-meta { line-height: 1.1; }
     .p-name { font-size: 11px; font-weight: 800; max-width: 78px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .p-tag { font-size: 9px; color: var(--muted); }
@@ -182,14 +166,13 @@
     }
 
     .eyebrow {
-      font-size: 10px; font-weight: 800; color: var(--accent);
-      letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 6px;
+      font-size: 10px; font-weight: 800; color: var(--orange);
+      letter-spacing: 1.3px; text-transform: uppercase; margin-bottom: 5px;
     }
     .hero-h1 { font-size: 27px; font-weight: 900; line-height: 1.12; letter-spacing: -0.4px; }
     .hero-h1 span {
-      background: linear-gradient(90deg, #ff8c1a, #ffd27d);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: linear-gradient(90deg, var(--red), var(--orange), #ffd166);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero-desc { font-size: 13px; color: var(--muted); margin: 7px 0 16px; line-height: 1.45; }
 
@@ -202,41 +185,40 @@
       border-radius: 20px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.06);
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform 0.15s ease;
     }
     .glass-card:active { transform: scale(0.985); }
     .glass-card.featured {
-      background: linear-gradient(155deg, rgba(45, 29, 14, 0.86), rgba(16, 11, 7, 0.94));
-      border-color: var(--border-strong);
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(150deg, rgba(42, 16, 28, 0.85), rgba(14, 14, 22, 0.94));
+      border-color: rgba(255, 46, 76, 0.35);
     }
     .glass-card.agency-glow {
-      background: linear-gradient(155deg, rgba(16, 32, 48, 0.85), rgba(14, 12, 10, 0.94));
-      border-color: rgba(56, 189, 248, 0.38);
+      background: linear-gradient(150deg, rgba(12, 32, 46, 0.86), rgba(14, 14, 22, 0.94));
+      border-color: rgba(34, 211, 238, 0.38);
+    }
+    .glass-card.wallet-glow {
+      background: linear-gradient(145deg, rgba(10, 36, 28, 0.85), rgba(14, 14, 22, 0.94));
+      border-color: rgba(0, 229, 160, 0.32);
     }
 
     .badge {
       display: inline-block; font-size: 9px; font-weight: 800;
       padding: 4px 8px; border-radius: 99px; letter-spacing: 0.6px;
-      background: rgba(255,140,26,0.16); color: var(--accent-2);
-      border: 1px solid rgba(255,140,26,0.35);
-      margin-bottom: 8px;
+      background: rgba(255,123,0,0.16); color: #ffb347;
+      border: 1px solid rgba(255,123,0,0.35); margin-bottom: 8px;
     }
-    .badge.green { background: rgba(34,197,94,0.14); color: #4ade80; border-color: rgba(34,197,94,0.35); }
-    .badge.purple { background: rgba(168,85,247,0.16); color: #c084fc; border-color: rgba(168,85,247,0.35); }
-    .badge.cyan { background: rgba(56,189,248,0.14); color: var(--cyan); border-color: rgba(56,189,248,0.35); }
+    .badge.green { background: rgba(0,229,160,0.12); color: var(--emerald); border-color: rgba(0,229,160,0.35); }
+    .badge.purple { background: rgba(155,92,255,0.16); color: #c4a1ff; border-color: rgba(155,92,255,0.35); }
+    .badge.cyan { background: rgba(34,211,238,0.14); color: var(--cyan); border-color: rgba(34,211,238,0.35); }
+    .badge.red { background: rgba(255,46,76,0.16); color: #ff6b81; border-color: rgba(255,46,76,0.38); }
 
-    .spec-row {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
-    }
+    .spec-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .spec-pill {
       font-size: 10.5px; font-weight: 700;
       padding: 5px 9px; border-radius: 10px;
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.1);
-      color: var(--text);
     }
 
     .card-title { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
@@ -247,32 +229,36 @@
     .price-val { font-size: 22px; font-weight: 900; }
 
     .btn-primary {
-      background: linear-gradient(135deg, #ff8c1a, #ea580c);
+      background: linear-gradient(135deg, var(--red), var(--orange));
       color: #fff; border: none; border-radius: 13px;
       padding: 11px 18px; font-size: 13px; font-weight: 800;
       cursor: pointer; white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(234,88,12,0.4), inset 0 1px 0 rgba(255,255,255,0.28);
+      box-shadow: 0 8px 20px rgba(255,46,76,0.35);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #00e5a0, #059669);
+      color: #03150e; border: none; border-radius: 13px;
+      padding: 11px 16px; font-size: 13px; font-weight: 900;
+      cursor: pointer; white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0,229,160,0.28);
     }
     .btn-cyan {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #03131f; border: none; border-radius: 13px;
+      background: linear-gradient(135deg, #22d3ee, #0284c7);
+      color: #02141e; border: none; border-radius: 13px;
       padding: 11px 18px; font-size: 13px; font-weight: 900;
       cursor: pointer; white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(2,132,199,0.4);
+      box-shadow: 0 8px 20px rgba(34,211,238,0.32);
     }
-    .btn-primary:active, .btn-cyan:active { transform: scale(0.95); }
     .btn-ghost {
-      background: rgba(255,255,255,0.06);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px; padding: 8px 12px;
-      font-size: 12px; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.06); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px;
+      padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+    .btn-primary:active, .btn-emerald:active, .btn-cyan:active, .btn-ghost:active { transform: scale(0.95); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 14px;
     }
     .stat-num { font-size: 22px; font-weight: 900; }
@@ -281,63 +267,116 @@
     .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .page-head h2 { font-size: 20px; font-weight: 900; }
 
-    /* Profile Specific */
+    /* Profile */
     .prof-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
     .prof-avatar {
       width: 62px; height: 62px; border-radius: 18px;
-      background: linear-gradient(135deg, #ff8c1a, #7c2d12);
+      background: linear-gradient(135deg, var(--red), var(--purple));
       display: flex; align-items: center; justify-content: center;
-      font-size: 25px; font-weight: 900;
-      box-shadow: 0 8px 24px rgba(255,140,26,0.3);
-      overflow: hidden;
-      flex-shrink: 0;
+      font-size: 25px; font-weight: 900; overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(255,46,76,0.32);
     }
     .id-box {
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(0,0,0,0.38);
-      border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
-      font-size: 12px;
+      background: rgba(0,0,0,0.42); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px;
     }
+
+    /* Crypto Address Boxes */
+    .addr-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .addr-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px;
+    }
+    .addr-net { font-size: 11px; font-weight: 800; letter-spacing: 0.6px; }
+    .addr-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; color: #e2e8f0;
+      word-break: break-all; line-height: 1.4;
+    }
+    .copy-chip {
+      background: rgba(0,229,160,0.14); color: var(--emerald);
+      border: 1px solid rgba(0,229,160,0.35);
+      border-radius: 8px; padding: 4px 10px;
+      font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Modal / Bottom Sheet for Top-Up */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(8px);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .sheet-backdrop.show { display: flex; }
+    .sheet {
+      width: 100%; max-width: 480px;
+      background: #101018;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      border-radius: 26px 26px 0 0;
+      padding: 18px 16px 28px;
+      animation: slideUp 0.25s cubic-bezier(.22,1,.36,1);
+      max-height: 90vh; overflow-y: auto;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .sheet-handle {
+      width: 40px; height: 4px; border-radius: 99px;
+      background: rgba(255,255,255,0.2); margin: 0 auto 14px;
+    }
+    .input-field {
+      width: 100%; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; color: #fff; font-size: 13px;
+      margin-bottom: 10px; outline: none;
+    }
+    .input-field:focus { border-color: var(--emerald); }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      background: var(--emerald); color: #03150e;
+      font-size: 12px; font-weight: 800;
+      padding: 8px 16px; border-radius: 99px;
+      z-index: 200; opacity: 0; pointer-events: none;
+      transition: all 0.22s ease;
+      box-shadow: 0 8px 24px rgba(0,229,160,0.4);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* FLOATING GLASS DOCK */
     .dock-wrap {
-      position: fixed;
-      bottom: 14px;
-      left: 12px;
-      right: 12px;
-      z-index: 60;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
+      position: fixed; bottom: 14px; left: 12px; right: 12px; z-index: 60;
+      display: flex; justify-content: center; pointer-events: none;
     }
     .dock {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 440px;
-      background: rgba(20, 14, 9, 0.8);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 165, 70, 0.22);
-      border-radius: 26px;
-      padding: 7px 8px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      box-shadow: 0 14px 40px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.1);
+      pointer-events: auto; width: 100%; max-width: 440px;
+      background: rgba(14, 14, 22, 0.82);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px; padding: 7px 8px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.1);
     }
     .dock-btn {
       background: none; border: none; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 3px; padding: 7px 2px; border-radius: 18px;
-      font-size: 9.5px; font-weight: 700;
-      cursor: pointer;
+      font-size: 9.5px; font-weight: 700; cursor: pointer;
       transition: transform 0.18s cubic-bezier(.22,1,.36,1), background 0.2s ease, color 0.2s ease;
     }
     .dock-btn svg { width: 20px; height: 20px; stroke-width: 2.1; }
     .dock-btn.active {
-      background: linear-gradient(145deg, rgba(255,140,26,0.24), rgba(234,88,12,0.14));
-      color: var(--accent-2);
+      background: linear-gradient(145deg, rgba(255,46,76,0.28), rgba(255,123,0,0.18));
+      color: #fff;
       transform: translateY(-3px);
     }
   </style>
@@ -347,7 +386,10 @@
   <div class="ambient">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
   </div>
+
+  <div id="toast">Copied!</div>
 
   <!-- Splash -->
   <div id="splash">
@@ -381,9 +423,21 @@
     <div id="tab-home" class="tab-page active">
       <div class="eyebrow">Alpha Digital Studio</div>
       <div class="hero-h1">Welcome, <span id="heroName">ALPHA</span></div>
-      <div class="hero-desc">Agency ad accounts, high-converting landing pages & auto-DM bots — ek hi store mein.</div>
+      <div class="hero-desc">Agency ad accounts, high-converting landing pages & auto-DM bots — instant crypto top-up ready.</div>
 
-      <!-- NEW: Agency Account Card -->
+      <!-- Quick Wallet / Top-Up Banner -->
+      <div class="glass-card wallet-glow">
+        <div class="row">
+          <div>
+            <div class="badge green" style="margin-bottom:4px;">USDT • TRC20 / BEP20</div>
+            <div class="card-title" style="font-size:16px; margin-bottom:2px;">Wallet Top-Up</div>
+            <div class="card-desc" style="margin-bottom:0; font-size:11.5px;">Zero hassle deposit • Fast credit</div>
+          </div>
+          <button class="btn-emerald" onclick="openTopup()">+ Top Up</button>
+        </div>
+      </div>
+
+      <!-- Agency Account Card -->
       <div class="glass-card agency-glow">
         <div class="badge cyan">AGENCY AD ACCOUNT • HOT</div>
         <div class="card-title">Meta Agency Ad Account</div>
@@ -391,7 +445,7 @@
         <div class="spec-row">
           <span class="spec-pill">5 Replacements</span>
           <span class="spec-pill">6% Top-Up Fee</span>
-          <span class="spec-pill">Instant Support</span>
+          <span class="spec-pill">Fast Support</span>
         </div>
         <div class="row">
           <div>
@@ -404,7 +458,7 @@
 
       <!-- Featured Bot Card -->
       <div class="glass-card featured">
-        <div class="badge green">FEATURED • LIVE</div>
+        <div class="badge red">FEATURED • LIVE</div>
         <div class="card-title">Welcome Bot — Auto DM</div>
         <div class="card-desc">Channel join request par instant personal welcome DM with media & custom buttons.</div>
         <div class="row">
@@ -450,7 +504,7 @@
       </div>
     </div>
 
-    <!-- LANDING PAGES TAB (Dedicated Standalone View) -->
+    <!-- LANDING PAGES TAB -->
     <div id="tab-pages" class="tab-page">
       <div class="page-head">
         <h2>Landing Pages</h2>
@@ -458,7 +512,7 @@
       </div>
 
       <div class="glass-card featured">
-        <div class="badge">MOST POPULAR</div>
+        <div class="badge red">MOST POPULAR</div>
         <div class="card-title">Zero Fake Click Page</div>
         <div class="card-desc">Meta CAPI + Pixel + real Join Request tracking. High-ROI Telegram ad funnels ke liye.</div>
         <div class="row">
@@ -536,15 +590,15 @@
 
         <div class="id-box">
           <span>Telegram ID: <strong id="profId">Not available</strong></span>
-          <button class="btn-ghost" style="padding:4px 10px; font-size:11px;" onclick="copyId()">Copy</button>
+          <button class="btn-ghost" style="padding:4px 10px; font-size:11px;" onclick="copyText(currentTgId, 'Telegram ID copied!')">Copy</button>
         </div>
 
         <div class="row">
           <div>
             <div class="price-lbl">Wallet Balance</div>
-            <div class="price-val">₹0</div>
+            <div class="price-val">$0.00</div>
           </div>
-          <button class="btn-primary" onclick="contactAdmin('Wallet Top-Up Request')">+ Add Funds</button>
+          <button class="btn-emerald" onclick="openTopup()">+ Top Up</button>
         </div>
       </div>
 
@@ -562,7 +616,39 @@
 
   </div>
 
-  <!-- FLOATING GLASS DOCK (Hidden in Standalone Mode) -->
+  <!-- TOP-UP BOTTOM SHEET MODAL -->
+  <div class="sheet-backdrop" id="topupModal" onclick="closeTopup(event)">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="page-head" style="margin-bottom:10px;">
+        <h2>USDT Top-Up</h2>
+        <button class="btn-ghost" onclick="closeTopup()">Close</button>
+      </div>
+      <div class="card-desc" style="margin-bottom:12px;">Niche diye gaye TRC20 ya BEP20 address par USDT bhej kar TxID submit karein.</div>
+
+      <div class="addr-box">
+        <div class="addr-head">
+          <span class="addr-net" style="color:var(--red);">● USDT TRC20 (TRON)</span>
+          <button class="copy-chip" onclick="copyText('TWJFQu9cbfP3SDTHca8TYz81xDCbi6ebZW', 'TRC20 Address Copied!')">Copy</button>
+        </div>
+        <div class="addr-val">TWJFQu9cbfP3SDTHca8TYz81xDCbi6ebZW</div>
+      </div>
+
+      <div class="addr-box">
+        <div class="addr-head">
+          <span class="addr-net" style="color:var(--orange);">● USDT BEP20 (BSC)</span>
+          <button class="copy-chip" onclick="copyText('0xDEFC6E7Ce3A2245E1920C85669d95f33e1249aab', 'BEP20 Address Copied!')">Copy</button>
+        </div>
+        <div class="addr-val">0xDEFC6E7Ce3A2245E1920C85669d95f33e1249aab</div>
+      </div>
+
+      <input type="text" id="txAmount" class="input-field" placeholder="Amount sent (e.g. $50)" />
+      <input type="text" id="txHash" class="input-field" placeholder="Paste Transaction ID (TxID / Hash)" />
+      <button class="btn-emerald" style="width:100%;" onclick="submitTopup()">Submit Top-Up Verification →</button>
+    </div>
+  </div>
+
+  <!-- FLOATING GLASS DOCK -->
   <div class="dock-wrap">
     <nav class="dock">
       <button class="dock-btn active" data-tab="home" onclick="openTab('home', false)">
@@ -593,6 +679,20 @@
     let currentTgId = "";
     let isStandalone = false;
 
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.innerText = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1900);
+    }
+
+    function copyText(text, msg) {
+      if (!text) return;
+      navigator.clipboard?.writeText(text);
+      if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+      showToast(msg || "Copied!");
+    }
+
     function setAvatar(el, photoUrl, fallbackChar) {
       if (photoUrl) {
         const img = document.createElement("img");
@@ -609,28 +709,23 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#070503");
-      tg.setBackgroundColor("#070503");
+      tg.setHeaderColor("#060609");
+      tg.setBackgroundColor("#060609");
 
       const user = tg.initDataUnsafe?.user;
       if (user) {
         const name = user.first_name || "ALPHA";
         const initial = name.charAt(0).toUpperCase();
         currentTgId = String(user.id || "");
-
         document.getElementById("tbName").innerText = name;
         document.getElementById("heroName").innerText = name;
         document.getElementById("profName").innerText = name;
         document.getElementById("profUsername").innerText = user.username ? "@" + user.username : "No username";
         document.getElementById("profId").innerText = currentTgId || "Not available";
-
         setAvatar(document.getElementById("tbAvatar"), user.photo_url, initial);
         setAvatar(document.getElementById("profAvatar"), user.photo_url, initial);
       }
-
-      if (tg.BackButton) {
-        tg.BackButton.onClick(() => goBack());
-      }
+      if (tg.BackButton) tg.BackButton.onClick(() => goBack());
     }
 
     function openTab(tabName, standaloneMode) {
@@ -659,17 +754,27 @@
     }
 
     function goBack() {
-      if (isStandalone && tg) {
-        tg.close();
-      } else {
-        openTab("home", false);
+      if (isStandalone && tg) tg.close();
+      else openTab("home", false);
+    }
+
+    function openTopup() {
+      document.getElementById("topupModal").classList.add("show");
+      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
+    }
+
+    function closeTopup(e) {
+      if (!e || e.target.id === "topupModal") {
+        document.getElementById("topupModal").classList.remove("show");
       }
     }
 
-    function copyId() {
-      if (!currentTgId) return;
-      navigator.clipboard?.writeText(currentTgId);
-      if (tg?.showAlert) tg.showAlert("Telegram ID copied: " + currentTgId);
+    function submitTopup() {
+      const amt = document.getElementById("txAmount").value.trim() || "Not specified";
+      const hash = document.getElementById("txHash").value.trim() || "Not provided";
+      const msg = `USDT Top-Up Verification\nAmount: ${amt}\nTxID: ${hash}\nUser ID: ${currentTgId || "N/A"}`;
+      contactAdmin(msg);
+      closeTopup();
     }
 
     function contactAdmin(msg) {
@@ -688,7 +793,7 @@
 
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
-    }, 950);
+    }, 900);
   </script>
 </body>
 </html>
