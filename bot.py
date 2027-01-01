@@ -1,4 +1,6 @@
 import os
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
 from telegram import (
     Update,
     InlineKeyboardButton,
@@ -12,10 +14,22 @@ from telegram.ext import (
     ContextTypes,
 )
 
+# Dummy server Render port binding ke liye
+class DummyHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"ALPHA ADS Store Bot is LIVE!")
+
+def run_dummy_server():
+    port = int(os.getenv("PORT", 10000))
+    server = HTTPServer(("0.0.0.0", port), DummyHandler)
+    server.serve_forever()
+
 BOT_TOKEN = os.getenv("BOT_TOKEN", "APNA_BOT_TOKEN_YAHAN_DAAL")
 WEBAPP_URL = os.getenv("WEBAPP_URL", "https://tengenxpages.info")
 SUPPORT_URL = "https://t.me/ALPHA_BHAI_09"
-CHANNEL_URL = "https://t.me/ALPHA_BHAI_09"  # Baad mein apna channel link daal dena
+CHANNEL_URL = "https://t.me/ALPHA_BHAI_09"
 
 users_db = {}
 
@@ -99,6 +113,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await query.edit_message_text(text, parse_mode="HTML", reply_markup=back_kb)
 
 def main():
+    threading.Thread(target=run_dummy_server, daemon=True).start()
     app = ApplicationBuilder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CallbackQueryHandler(button_handler))
